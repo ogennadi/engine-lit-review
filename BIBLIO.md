@@ -44,6 +44,9 @@ Sources to compare with the Pedagog engine book, in the hunt for figures.
 - **Claude Shannon (1950). Programming a Computer for Playing Chess. Philosophical Magazine 41(314).**
   - Figures: The minimax tree figure, type A/B strategies, and the board as numbers.
   - [disk](downloads/shannon-1950.pdf) -- [online](https://doi.org/10.1080/14786445008521796)
+- **Albert Zobrist (1970). A New Hashing Method with Application for Game Playing. TR 88, University of Wisconsin. Reprinted in ICCA Journal 13(2), 1990.**
+  - Figures: Zobrist keys: one random number per piece and square, XOR-ed together and updated per move; collision odds.
+  - [disk](downloads/zobrist-1970.pdf) -- [online](https://www.chessprogramming.org/Zobrist_Hashing)
 - **Donald Knuth, Ronald Moore (1975). An Analysis of Alpha-Beta Pruning. Artificial Intelligence 6.**
   - Figures: Node types 1, 2, and 3 of the minimal tree; best-case node count.
   - [disk](downloads/knuth-moore-1975.pdf) -- [online](https://www.sciencedirect.com/science/article/pii/0004370275900193)
@@ -67,7 +70,7 @@ Sources to compare with the Pedagog engine book, in the hunt for figures.
 
 - **Marcel Vanthoor. Rustic Chess Engine (online book).**
   - Figures: A tutorial book for one engine, like ours; compare chapter order and figures.
-  - not free -- [online](https://rustic-chess.org/)
+  - free web page -- [online](https://rustic-chess.org/)
 - **Oscar Toledo Gutierrez (2014). Toledo Nanochess: The Commented Source Code. Lulu.**
   - Figures: A whole book on one tiny engine's source.
   - not free -- [online](https://www.lulu.com/shop/oscar-toledo-gutierrez/toledo-nanochess-the-commented-source-code/hardcover/product-21429040.html)
@@ -88,22 +91,22 @@ Sources to compare with the Pedagog engine book, in the hunt for figures.
 
 - **Chessprogramming wiki.**
   - Figures: Topic pages and the Publications and People pages: the index to everything else.
-  - not free -- [online](https://www.chessprogramming.org/)
+  - free web page -- [online](https://www.chessprogramming.org/)
 - **Stockfish team. nnue-pytorch docs (nnue.md).**
   - Figures: Many diagrams of the NNUE layers and incremental updates.
-  - not free -- [online](https://github.com/official-stockfish/nnue-pytorch/blob/master/docs/nnue.md)
+  - free web page -- [online](https://github.com/official-stockfish/nnue-pytorch/blob/master/docs/nnue.md)
 - **Bruce Moreland. Programming Topics (archived).**
   - Figures: Short pages with clear tree diagrams for alpha-beta, PVS, and hashing.
-  - not free -- [online](https://web.archive.org/web/2007/http://www.brucemo.com/compchess/programming/index.htm)
+  - free web page -- [online](https://web.archive.org/web/2007/http://www.brucemo.com/compchess/programming/index.htm)
 - **Thomas Ahle. Sunfish (111 lines of Python) and its README.**
   - Figures: A minimal engine with 10x12 board; a size point for the size-against-strength figure.
-  - not free -- [online](https://github.com/thomasahle/sunfish)
+  - free web page -- [online](https://github.com/thomasahle/sunfish)
 - **Tom Kerrigan. TSCP (Tom Kerrigan's Simple Chess Program).**
   - Figures: The classic teaching engine.
-  - not free -- [online](http://www.tckerrigan.com/Chess/TSCP/)
+  - free web page -- [online](http://www.tckerrigan.com/Chess/TSCP/)
 - **Bluefever Software. Programming a Chess Engine in C (VICE), video series.**
   - Figures: The most-watched tutorial series; compare its order of topics.
-  - not free -- [online](https://www.youtube.com/results?search_query=bluefever+vice+chess+engine)
+  - free web page -- [online](https://www.youtube.com/results?search_query=bluefever+vice+chess+engine)
 
 ## Engine listings (from engine-list)
 

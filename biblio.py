@@ -15,6 +15,7 @@ DL = ROOT / "downloads"
 # kind: thesis, paper, book, docs, listing.
 # pdf: a free PDF URL (or a .zip that holds one); None if the source is not free or is HTML only.
 # file: the name in downloads/.
+# web: the source is a free web page, not a PDF.
 # manual: the host blocks scripts (bot check or 403); download the PDF in a browser and save it as file.
 SOURCES = [
     # Theses
@@ -84,6 +85,12 @@ SOURCES = [
          online="https://doi.org/10.1080/14786445008521796",
          pdf="https://ebiquity.umbc.edu/get/a/publication/1504.pdf",
          file="shannon-1950.pdf"),
+    dict(kind="paper", key="zobrist1970",
+         cite="Albert Zobrist (1970). A New Hashing Method with Application for Game Playing. TR 88, University of Wisconsin. Reprinted in ICCA Journal 13(2), 1990.",
+         why="Zobrist keys: one random number per piece and square, XOR-ed together and updated per move; collision odds.",
+         online="https://www.chessprogramming.org/Zobrist_Hashing",
+         pdf="https://research.cs.wisc.edu/techreports/1970/TR88.pdf",
+         file="zobrist-1970.pdf"),
     dict(kind="paper", key="knuthmoore1975",
          cite="Donald Knuth, Ronald Moore (1975). An Analysis of Alpha-Beta Pruning. Artificial Intelligence 6.",
          why="Node types 1, 2, and 3 of the minimal tree; best-case node count.",
@@ -123,7 +130,7 @@ SOURCES = [
     dict(kind="book", key="rustic",
          cite="Marcel Vanthoor. Rustic Chess Engine (online book).",
          why="A tutorial book for one engine, like ours; compare chapter order and figures.",
-         online="https://rustic-chess.org/", pdf=None),
+         online="https://rustic-chess.org/", pdf=None, web=True),
     dict(kind="book", key="toledo2014",
          cite="Oscar Toledo Gutierrez (2014). Toledo Nanochess: The Commented Source Code. Lulu.",
          why="A whole book on one tiny engine's source.",
@@ -150,27 +157,27 @@ SOURCES = [
     dict(kind="docs", key="cpw",
          cite="Chessprogramming wiki.",
          why="Topic pages and the Publications and People pages: the index to everything else.",
-         online="https://www.chessprogramming.org/", pdf=None),
+         online="https://www.chessprogramming.org/", pdf=None, web=True),
     dict(kind="docs", key="nnuepytorch",
          cite="Stockfish team. nnue-pytorch docs (nnue.md).",
          why="Many diagrams of the NNUE layers and incremental updates.",
-         online="https://github.com/official-stockfish/nnue-pytorch/blob/master/docs/nnue.md", pdf=None),
+         online="https://github.com/official-stockfish/nnue-pytorch/blob/master/docs/nnue.md", pdf=None, web=True),
     dict(kind="docs", key="moreland",
          cite="Bruce Moreland. Programming Topics (archived).",
          why="Short pages with clear tree diagrams for alpha-beta, PVS, and hashing.",
-         online="https://web.archive.org/web/2007/http://www.brucemo.com/compchess/programming/index.htm", pdf=None),
+         online="https://web.archive.org/web/2007/http://www.brucemo.com/compchess/programming/index.htm", pdf=None, web=True),
     dict(kind="docs", key="sunfish",
          cite="Thomas Ahle. Sunfish (111 lines of Python) and its README.",
          why="A minimal engine with 10x12 board; a size point for the size-against-strength figure.",
-         online="https://github.com/thomasahle/sunfish", pdf=None),
+         online="https://github.com/thomasahle/sunfish", pdf=None, web=True),
     dict(kind="docs", key="tscp",
          cite="Tom Kerrigan. TSCP (Tom Kerrigan's Simple Chess Program).",
          why="The classic teaching engine.",
-         online="http://www.tckerrigan.com/Chess/TSCP/", pdf=None),
+         online="http://www.tckerrigan.com/Chess/TSCP/", pdf=None, web=True),
     dict(kind="docs", key="vice",
          cite="Bluefever Software. Programming a Chess Engine in C (VICE), video series.",
          why="The most-watched tutorial series; compare its order of topics.",
-         online="https://www.youtube.com/results?search_query=bluefever+vice+chess+engine", pdf=None),
+         online="https://www.youtube.com/results?search_query=bluefever+vice+chess+engine", pdf=None, web=True),
 
     # Engine listings found in engine-list
     dict(kind="listing", key="chess46",
@@ -238,6 +245,8 @@ def write_md():
             on_disk = s.get("file") and (DL / s["file"]).exists()
             if on_disk:
                 disk = f"[disk](downloads/{s['file']})"
+            elif s.get("web"):
+                disk = "free web page"
             elif not s.get("pdf"):
                 disk = "not free"
             elif s.get("manual"):
